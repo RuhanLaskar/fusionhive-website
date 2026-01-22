@@ -247,7 +247,7 @@ document.querySelectorAll('.mob-frame').forEach(frame => {
 
   document.addEventListener("DOMContentLoaded", function () {
     const testimonials = document.querySelectorAll('.testimonial');
-    const dots = document.querySelectorAll('.dot');
+    const dots = document.querySelectorAll('.testimonial-dots .dot');
     let currentIndex = 0;
     let intervalTime = 3000; // 3 seconds
     let sliderInterval;
