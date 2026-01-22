@@ -32,7 +32,7 @@ html, body {
   margin: 0 !important;
   padding: 0 !important;
   overflow-x: hidden;
-  overscroll-behavior-y: none;
+  overflow-y: auto;
   font-family: 'Sora', sans-serif;
   background: linear-gradient(to right, #000000 23%, #000068 100%);
   color: #fff;
