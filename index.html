@@ -84,7 +84,7 @@
         </div>
         <div class="right">
             <div class="hero-image-container">
-                <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871786/hero-image_zrxnwo.svg" alt="Hero Image" class="hero-image" lazyload="eager">
+                <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871786/hero-image_zrxnwo.svg" alt="Hero Image" class="hero-image" loading="eager">
             </div>
                     <div class="statboxes">
                         <div class="statbox" data-target="121" data-speed="0.8">
@@ -108,7 +108,7 @@
 <!-- Our Services Section -->
 <section class="services-section" id="services">
   <!-- Background Spiral -->
-  <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871774/dotted-spiral_wgm0yy.svg" alt="Spiral Background" class="spiral-bg" lazyload="true" />
+  <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871774/dotted-spiral_wgm0yy.svg" alt="Spiral Background" class="spiral-bg" loading="lazy" />
 
   <!-- Heading & Subheading -->
   <div class="heading-wrapper">
@@ -213,45 +213,10 @@
         </div>
       </div>
     </div>
+    <div class="mobile-dots"></div>
   </div>
 </section>
 <script>
-function initMobileCarousel() {
-  if (window.innerWidth > 468) return;
-
-  const slider = document.querySelector('.cards-slider');
-  const cards = document.querySelectorAll('.service-card');
-  const dotsContainer = document.querySelector('.mobile-dots');
-
-  if (!slider || !cards.length || !dotsContainer) return;
-
-  cards.forEach(card => {
-    card.style.transform = '';
-    card.style.opacity = '';
-    card.style.zIndex = '';
-    card.style.filter = '';
-  });
-
-  dotsContainer.innerHTML = '';
-  cards.forEach((_, index) => {
-    const dot = document.createElement('span');
-    dot.classList.add('dot');
-    if (index === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => {
-      cards[index].scrollIntoView({ behavior: 'smooth', inline: 'start' });
-    });
-    dotsContainer.appendChild(dot);
-  });
-
-  slider.addEventListener('scroll', () => {
-    const cardWidth = cards[0].offsetWidth + 16;
-    const scrollLeft = slider.scrollLeft;
-    const index = Math.round(scrollLeft / cardWidth);
-    const dots = dotsContainer.querySelectorAll('.dot');
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-  });
-}
-
 function init3DCarousel() {
   if (window.innerWidth <= 768) return;
 
@@ -314,7 +279,6 @@ function init3DCarousel() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileCarousel();
   init3DCarousel();
 });
 
@@ -1092,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="contact-container6">
     <div class="contact-info6">
       <div class="logo-circle6">
-        <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871774/foter-logo_qytot1.svg" alt="FusionHive Logo" class="svg-logo6" lazyload="true">
+        <img src="https://res.cloudinary.com/dvabb4elb/image/upload/v1750871774/foter-logo_qytot1.svg" alt="FusionHive Logo" class="svg-logo6" loading="lazy">
       </div>
       <div class="contact-actions6">
         <a href="tel:+919755317492" class="pill-button6">
@@ -1175,8 +1139,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-</body>
 <script src="main.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</body>
 </html>
